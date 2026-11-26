@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-blue: #e8eef4;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* base */
+body {
+  font-family: var(--font-sans);
+  background: var(--color-brand-blue);
+  color: #131313;
+}
