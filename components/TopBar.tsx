@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { Heart } from "lucide-react";
+import ShopNav from "@/components/ShopNav";
+import { sessionUserId } from "@/lib/session";
 
 const control =
   "inline-flex h-11 items-center justify-center rounded-none border border-[#5c5c5c] text-[13px] font-bold tracking-[0.12em] text-[#e9e5da] transition-colors hover:border-[#9a9a9a] hover:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9e5da]";
 
-export default function TopBar() {
+export default async function TopBar() {
+  const signedIn = Boolean(await sessionUserId());
   return (
     <header id="top" className="sticky top-0 z-50 bg-[#131313]">
       <div className="flex h-[72px] items-center justify-between px-5 sm:px-8">
@@ -20,17 +23,15 @@ export default function TopBar() {
 
         <nav aria-label="Account" className="flex items-center gap-2.5">
           <Link
-            href="/wishlist"
-            aria-label="Wishlist"
+            href="/support"
+            aria-label="Support"
             className={`${control} w-11`}
           >
             <Heart className="size-[18px]" strokeWidth={2.25} aria-hidden />
           </Link>
-          <Link href="/shop" className={`${control} px-4`}>
-            SHOP
-          </Link>
-          <Link href="/sign-in" className={`${control} px-4`}>
-            SIGN IN
+          <ShopNav />
+          <Link href={signedIn ? "/account" : "/sign-in"} className={`${control} px-4`}>
+            {signedIn ? "ACCOUNT" : "SIGN IN"}
           </Link>
         </nav>
       </div>

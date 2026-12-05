@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Geist, Geist_Mono, Libre_Bodoni, Pacifico, Reem_Kufi } from "next/font/google";
+import { Anton, Fraunces, Geist, Geist_Mono, Libre_Bodoni, Pacifico, Reem_Kufi } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,6 +16,7 @@ const heroSerif = Libre_Bodoni({
   variable: "--font-hero-serif",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 const logoScript = Pacifico({
@@ -28,6 +29,13 @@ const anton = Anton({
   variable: "--font-anton",
   subsets: ["latin"],
   weight: "400",
+});
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
 });
 
 const reemKufi = Reem_Kufi({
@@ -49,7 +57,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${heroSerif.variable} ${logoScript.variable} ${anton.variable} ${reemKufi.variable} flex min-h-dvh flex-col antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${heroSerif.variable} ${logoScript.variable} ${anton.variable} ${fraunces.variable} ${reemKufi.variable} flex min-h-dvh flex-col antialiased`}
       >
         {children}
       </body>

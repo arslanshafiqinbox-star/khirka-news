@@ -7,7 +7,7 @@ const footerLink = "transition-colors hover:text-[#f0ece2]";
 
 export default function BottomBar() {
   return (
-    <footer className="relative mt-500 h-screen bg-[#131313] text-[#f0ece2] subpixel-antialiased">
+    <footer className="relative z-20 h-screen bg-[#131313] text-[#f0ece2] subpixel-antialiased">
       <div className="absolute top-[7%] right-[17%] left-[17%] flex items-center justify-between gap-8">
         <div>
           <h2 className={`${anton} m-0 text-[2.5rem] leading-none tracking-normal uppercase`}>
