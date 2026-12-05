@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Heart } from "lucide-react";
+import { SectionMenu } from "@/components/SectionNav";
 import ShopNav from "@/components/ShopNav";
 import { sessionUserId } from "@/lib/session";
 
@@ -10,18 +11,18 @@ export default async function TopBar() {
   const signedIn = Boolean(await sessionUserId());
   return (
     <header id="top" className="sticky top-0 z-50 bg-[#131313]">
-      <div className="flex h-[72px] items-center justify-between px-5 sm:px-8">
+      <div className="flex h-[72px] items-center justify-between gap-2 px-4 sm:px-8">
         <Link
           href="/"
           className="flex items-center gap-2.5 text-[#e9e5da] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e9e5da]"
         >
           <Mark />
-          <span className="text-[18px] font-extrabold leading-none tracking-[0.14em]">
+          <span className="text-[16px] font-extrabold leading-none tracking-[0.14em] sm:text-[18px]">
             KHIRKA
           </span>
         </Link>
 
-        <nav aria-label="Account" className="flex items-center gap-2.5">
+        <nav aria-label="Account" className="flex items-center gap-1.5 sm:gap-2.5">
           <Link
             href="/support"
             aria-label="Support"
@@ -30,9 +31,10 @@ export default async function TopBar() {
             <Heart className="size-[18px]" strokeWidth={2.25} aria-hidden />
           </Link>
           <ShopNav />
-          <Link href={signedIn ? "/account" : "/sign-in"} className={`${control} px-4`}>
+          <Link href={signedIn ? "/account" : "/sign-in"} className={`${control} px-2.5 text-[11px] sm:px-4 sm:text-[13px]`}>
             {signedIn ? "ACCOUNT" : "SIGN IN"}
           </Link>
+          <SectionMenu />
         </nav>
       </div>
     </header>

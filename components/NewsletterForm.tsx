@@ -20,7 +20,7 @@ export default function NewsletterForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex w-[min(320px,34vw)] items-stretch gap-2">
+    <form onSubmit={onSubmit} className="flex w-full items-stretch gap-2 sm:w-[min(320px,34vw)]">
       <label htmlFor="newsletter-email" className="sr-only">
         Your email
       </label>

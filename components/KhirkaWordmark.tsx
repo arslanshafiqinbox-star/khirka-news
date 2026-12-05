@@ -6,7 +6,7 @@ const ORANGE = "#a33b32";
 const WHITE = "#f0ece2";
 
 const wordClass =
-  "font-[family-name:var(--font-anton)] absolute top-[22%] left-1/2 m-0 w-max -translate-x-1/2 text-center text-[min(22vw,38vh)] leading-none font-normal tracking-[0.2em] uppercase";
+  "font-[family-name:var(--font-anton)] relative mx-auto mt-8 w-max max-w-[92vw] text-center text-[clamp(3.25rem,16vw,5.5rem)] leading-none font-normal tracking-[0.06em] uppercase md:absolute md:top-[22%] md:left-1/2 md:mt-0 md:-translate-x-1/2 md:text-[min(22vw,38vh)] md:tracking-[0.2em]";
 
 export default function KhirkaWordmark() {
   const ref = useRef<HTMLParagraphElement>(null);

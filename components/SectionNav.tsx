@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const display =
@@ -68,7 +69,7 @@ export default function SectionNav({ active }: { active?: string }) {
   }, [links]);
 
   return (
-    <nav aria-label="Sections" className="lg:sticky lg:top-[88px] lg:z-20 lg:self-start lg:pt-1">
+    <nav aria-label="Sections" className="hidden lg:sticky lg:top-[88px] lg:z-20 lg:block lg:self-start lg:pt-1">
       <ul>
         {links.map((item) => {
           const isActive = item.id === active;
@@ -111,5 +112,116 @@ export default function SectionNav({ active }: { active?: string }) {
         })}
       </ul>
     </nav>
+  );
+}
+
+export function SectionMenu() {
+  const [links, setLinks] = useState<NavLink[]>([]);
+  const [open, setOpen] = useState(false);
+  const path = usePathname();
+
+  useEffect(() => {
+    let ignore = false;
+    fetch("/api/links")
+      .then((response) => response.json())
+      .then((payload: { ok?: boolean; links?: NavLink[] }) => {
+        if (ignore || !payload.ok || !payload.links) return;
+        setLinks(payload.links);
+      })
+      .catch(() => {
+        if (!ignore) setLinks([]);
+      });
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [path]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="section-menu"
+        onClick={() => setOpen(true)}
+        className="inline-flex h-11 items-center gap-2 border border-[#5c5c5c] px-2.5 text-[11px] font-bold tracking-[0.14em] text-[#e9e5da] uppercase hover:border-[#9a9a9a] min-[400px]:px-3 lg:hidden"
+      >
+            <span className="max-[380px]:sr-only">Menu</span>
+        <span aria-hidden className="flex w-[16px] flex-col gap-[5px]">
+          <span className="h-px bg-current" />
+          <span className="h-px bg-current" />
+        </span>
+      </button>
+      <div className={`fixed inset-0 z-[70] lg:hidden ${open ? "" : "pointer-events-none"}`}>
+        <button
+          type="button"
+          aria-label="Close menu"
+          tabIndex={open ? 0 : -1}
+          className={`absolute inset-0 bg-[#0E0E0E]/55 transition-opacity ${open ? "opacity-100" : "opacity-0"}`}
+          onClick={() => setOpen(false)}
+        />
+        <nav
+          id="section-menu"
+          aria-label="Sections"
+          aria-hidden={!open}
+          className={`absolute inset-y-0 left-0 flex w-[min(86vw,340px)] flex-col overflow-y-auto bg-[#131313] px-6 py-7 text-[#F4EFE4] shadow-[12px_0_0_rgba(0,0,0,0.25)] transition-transform duration-300 ${
+            open ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          <div className="flex items-center justify-between">
+            <p className="text-[12px] font-semibold tracking-[0.16em] uppercase">Menu</p>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="text-[12px] font-semibold tracking-[0.14em] uppercase hover:text-[#E0574A]"
+            >
+              Close
+            </button>
+          </div>
+          <ul className="mt-6 border-t border-[#F4EFE4]/30">
+            {links.map((item) => {
+              const number = String(item.ranking).padStart(2, "0");
+              const current = path === `/section/${item.id}`;
+              return (
+                <li key={item.id} className="border-b border-[#F4EFE4]/20">
+                  <Link
+                    href={`/section/${item.id}`}
+                    aria-current={current ? "page" : undefined}
+                    className={`grid grid-cols-[1.75rem_1fr] items-baseline gap-3 py-3 ${display} text-[28px] ${
+                      current ? "text-[#E0574A]" : "hover:text-[#E0574A]"
+                    }`}
+                  >
+                    <span className="text-[11px] font-semibold tracking-[0.08em]">
+                      {number}
+                    </span>
+                    {item.name}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <Link href="/shop" className={`${display} mt-8 text-[28px] hover:text-[#E0574A]`}>
+            Shop
+          </Link>
+        </nav>
+      </div>
+    </>
   );
 }

@@ -22,12 +22,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="flex min-h-dvh flex-col bg-[#F4EFE4] text-[#0E0E0E]">
       <header className="bg-[#131313] text-[#e9e5da]">
-        <div className="flex h-[72px] items-center justify-between gap-6 px-5 sm:px-8">
-          <Link href="/admin" className="text-[18px] font-extrabold tracking-[0.14em]">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4 sm:px-8">
+          <Link href="/admin" className="text-[16px] font-extrabold tracking-[0.14em] sm:text-[18px]">
             KHIRKA NEWS ADMIN
           </Link>
           {allowed ? (
-            <nav aria-label="Admin" className="flex items-center gap-6">
+            <nav aria-label="Admin" className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">
               {NAV.map((item) => (
                 <Link
                   key={item.href}
